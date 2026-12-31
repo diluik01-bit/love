@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Секретное сообщение для тебя ❤️</title>
+<style>
+  :root {
+    --red: #ff2a3c;
+    --deep-red: #c1121f;
+    --emerald: #6dff9f;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255, 179, 122, 0.42), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(255, 99, 99, 0.32), transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(255, 214, 165, 0.16), transparent 65%),
+      linear-gradient(135deg, #2c1710 0%, #4e291c 48%, #22100b 100%);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bg-bokeh {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,220,190,0.14) 0, transparent 12%),
+      radial-gradient(circle at 75% 25%, rgba(255,190,170,0.12) 0, transparent 15%),
+      radial-gradient(circle at 40% 80%, rgba(255,200,140,0.12) 0, transparent 18%);
+    animation: bokehFloat 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes bokehFloat {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.08) translateY(-10px); }
+  }
+
+  .card-wrapper {
+    position: relative;
+    width: min(92vw, 410px);
+    height: min(87vh, 750px);
+    border-radius: 30px;
+    padding: 9px;
+    background: linear-gradient(145deg, rgba(255, 220, 185, 0.35), rgba(130, 45, 35, 0.35));
+    box-shadow:
+      0 28px 70px rgba(0, 0, 0, 0.72),
+      0 0 45px rgba(255, 125, 85, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(8px);
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #050505;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    cursor: pointer;
+  }
+
+  .top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    background: linear-gradient(to bottom, rgba(15, 15, 15, 0.92), rgba(15, 15, 15, 0));
+    z-index: 40;
+    font-size: 13px;
+    color: #e8e8e8;
+    pointer-events: none;
+  }
+
+  .top-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(45, 45, 48, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 5px 11px;
+    border-radius: 14px;
+    font-weight: 600;
+  }
+
+  .top-dots {
+    letter-spacing: 3px;
+    color: #bbb;
+    font-size: 15px;
+  }
+
+  .progress-track {
+    position: absolute;
+    top: 48px;
+    left: 14px;
+    right: 14px;
+    height: 2.5px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+    z-index: 40;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff3b4e, #ff9a8b, #ffd6c9);
+    box-shadow: 0 0 10px #ff3b4e;
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sound-btn {
+    position: absolute;
+    top: 56px;
+    right: 12px;
+    z-index: 45;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(30, 30, 30, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(1.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 20px 20px;
+  }
+
+  .screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .terminal {
+    width: 100%;
+    padding-left: 10px;
+    border-left: 2px solid rgba(255, 255, 255, 0.55);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #fff;
+    min-height: 190px;
+  }
+
+  .term-red {
+    color: #ff3448;
+    text-shadow: 0 0 12px rgba(255, 52, 72, 0.78);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    min-height: 24px;
+  }
+
+  .term-status {
+    margin-top: 5px;
+    font-weight: 700;
+    min-height: 24px;
+  }
+
+  .term-ready {
+    color: #2bff7a;
+    text-shadow: 0 0 12px rgba(43, 255, 122, 0.8);
+  }
+
+  .term-msg {
+    margin-top: 24px;
+    font-style: italic;
+    color: #e2e2e2;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    min-height: 48px;
+  }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: #ff3448;
+    margin-left: 3px;
+    vertical-align: middle;
+    animation: blink 0.8s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .intro-actions {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .intro-actions.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .secret-btn {
+    margin-top: 12px;
+    background: linear-gradient(180deg, #9e1c2c 0%, #6b0f1a 100%);
+    color: #fff;
+    border: 1px solid rgba(255, 115, 130, 0.55);
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 0 22px rgba(217, 4, 41, 0.45);
+    cursor: pointer;
+  }
+
+  .term-hint {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: #9a9a9a;
+    font-family: 'Courier New', monospace;
+  }
+
+  #screenGame {
+    padding: 0;
+    justify-content: flex-start;
+  }
+
+  #gameCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 6;
+  }
+
+  .game-hud {
+    position: relative;
+    z-index: 15;
+    width: 100%;
+    padding: 62px 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .game-title {
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    color: #ff6b7a;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255, 59, 78, 0.6);
+  }
+
+  .phrase-slots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .word-group {
+    display: flex;
+    gap: 4px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background: rgba(255, 59, 78, 0.08);
+    border: 1px solid rgba(255, 59, 78, 0.25);
+  }
+
+  .letter-slot {
+    width: 23px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.18);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
+    transition: all 0.25s ease;
+  }
+
+  .letter-slot.filled {
+    color: #fff;
+    border-bottom-color: #ff4d5e;
+    text-shadow: 0 0 12px rgba(255, 60, 85, 0.95);
+    transform: scale(1.12);
+  }
+
+  .game-hint {
+    font-size: 11px;
+    color: #9b9b9b;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .game-open-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    background: radial-gradient(circle at 50% 55%, rgba(40, 8, 16, 0.82), rgba(5, 5, 5, 0.92) 75%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .game-open-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .game-open-caption {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #f8e9eb;
+    text-shadow: 0 0 12px rgba(255, 60, 90, 0.6);
+  }
+
+  .open-card-btn {
+    padding: 15px 42px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #d90429, #8b0018);
+    color: #fff;
+    border: 1px solid rgba(255, 130, 150, 0.65);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow:
+      0 0 30px rgba(255, 42, 60, 0.75),
+      inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    animation: heartbeatBtn 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeatBtn {
+    0%, 100% { transform: scale(1); }
+    18% { transform: scale(1.07); }
+    36% { transform: scale(1); }
+    54% { transform: scale(1.05); }
+  }
+
+  .slide-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding-top: 24px;
+    position: relative;
+  }
+
+  .date-badge {
+    font-family: 'Courier New', monospace;
+    font-size: 14.5px;
+    color: #ff6e7d;
+    background: rgba(255, 59, 78, 0.13);
+    border: 1px solid rgba(255, 59, 78, 0.38);
+    padding: 5px 16px;
+    border-radius: 999px;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 16px rgba(255, 59, 78, 0.22);
+    transition: opacity 0.3s, height 0.3s;
+  }
+
+  .date-badge.hidden {
+    opacity: 0;
+    pointer-events: none;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+  }
+
+  .cat-frame {
+    position: relative;
+    width: 84%;
+    aspect-ratio: 4 / 4.4;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.8), 0 0 26px rgba(255, 90, 100, 0.2);
+    background: radial-gradient(circle at 50% 35%, #2b1822 0%, #140b10 75%);
+  }
+
+  .cat-visual {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 5.5s ease-in-out;
+  }
+
+  .screen.active .cat-visual {
+    animation: tiktokZoom 5.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes tiktokZoom {
+    0% { transform: scale(1.01); }
+    100% { transform: scale(1.09); }
+  }
+
+  .side-sticker {
+    position: absolute;
+    font-size: 24px;
+    filter: drop-shadow(0 0 8px rgba(255, 80, 100, 0.85));
+    pointer-events: none;
+    z-index: 15;
+    animation: floatSticker 2.4s ease-in-out infinite alternate;
+  }
+
+  .st-1 { top: 18%; left: 3%; }
+  .st-2 { top: 24%; right: 3%; animation-delay: 0.5s; }
+  .st-3 { bottom: 26%; left: 2%; animation-delay: 0.9s; }
+  .st-4 { bottom: 24%; right: 3%; animation-delay: 1.3s; }
+
+  @keyframes floatSticker {
+    0% { transform: translateY(0) scale(1) rotate(-6deg); }
+    100% { transform: translateY(-8px) scale(1.15) rotate(6deg); }
+  }
+
+  .slide-caption {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #f8e9eb;
+    line-height: 1.5;
+    padding: 0 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    max-width: 92%;
+  }
+
+  .slide-word {
+    color: #ff4d5e;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 77, 94, 0.55);
+  }
+
+  .slide-word-green {
+    color: #7dffaa;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(109, 255, 159, 0.55);
+  }
+
+  .slide-tap {
+    font-size: 11px;
+    color: #8f8f8f;
+    font-family: 'Courier New', monospace;
+    margin-top: 2px;
+  }
+
+  #heartCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 5;
+  }
+
+  .heart-hint {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.32);
+    font-family: 'Courier New', monospace;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .forever-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: radial-gradient(circle at 50% 45%, rgba(60, 12, 20, 0.96), rgba(5, 5, 5, 0.98) 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .forever-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .forever-question {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 9vw, 68px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow:
+      0 0 18px rgba(255, 50, 80, 0.95),
+      0 0 45px rgba(255, 20, 60, 0.65);
+    animation: heartbeatText 1.8s ease-in-out infinite;
+  }
+
+  @keyframes heartbeatText {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.06); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.04); }
+  }
+
+  .forever-buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .forever-btn {
+    padding: 14px 34px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid rgba(255, 120, 140, 0.6);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s;
+  }
+
+  .btn-yes {
+    background: linear-gradient(180deg, #d90429, #8b0018);
+    color: #fff;
+    box-shadow: 0 0 28px rgba(255, 42, 60, 0.65);
+  }
+
+  .btn-yes:hover, .btn-yes:active {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px rgba(255, 42, 60, 0.95);
+  }
+
+  .btn-no {
+    background: rgba(35, 35, 38, 0.85);
+    color: #ddd;
+    position: relative;
+  }
+
+  .forever-final-msg {
+    display: none;
+    font-family: Georgia, serif;
+    font-size: clamp(26px, 6vw, 44px);
+    color: #ff4d5e;
+    text-shadow: 0 0 25px rgba(255, 50, 80, 0.9);
+    animation: heartbeatText 1.5s ease-in-out infinite;
+  }
+
+  .flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+    transition: opacity 0.22s ease;
+  }
+  .flash.fire {
+    opacity: 0.4;
+  }
+
+  .tap-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 300;
+    font-size: 20px;
+    animation: tapPop 0.75s ease-out forwards;
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes tapPop {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+    100% { opacity: 0; transform: translate(-50%, -120%) scale(1.6); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-bokeh"></div>
+
+<div class="card-wrapper">
+  <div class="card" id="card">
+
+    <div class="top-bar">
+      <div class="top-pill">
+        <span>💜</span>
+        <span id="topTitle">События</span>
+      </div>
+      <div class="top-dots">•••</div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="sound-btn" id="soundBtn" title="Музыка">🔊</div>
+
+    <!-- ЭКРАН 1 -->
+    <div class="screen active" id="screenIntro">
+      <div class="terminal">
+        <div class="term-red" id="typeLine1"></div>
+        <div class="term-status" id="typeLine2"></div>
+        <div class="term-msg" id="typeLine3"></div>
+        <div class="intro-actions" id="introActions">
+          <button class="secret-btn" id="startBtn">🔒 СЕКРЕТНОЕ СООБЩЕНИЕ</button>
+          <div class="term-hint">(или просто нажми в любом месте)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 1.5: МИНИ-ИГРА -->
+    <div class="screen" id="screenGame">
+      <canvas id="gameCanvas"></canvas>
+      <div class="game-hud">
+        <div class="game-title">Собери фразу, чтобы открыть открытку</div>
+        <div class="phrase-slots" id="phraseSlots"></div>
+        <div class="game-hint" id="gameHint">Води сердечком и лови нужные буквы 🐾</div>
+      </div>
+
+      <div class="game-open-overlay" id="gameOpenOverlay">
+        <div class="game-open-caption">Фраза собрана ❤️</div>
+        <button class="open-card-btn" id="openCardBtn">ОТКРЫТЬ</button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 2 -->
+    <div class="screen" id="screenSlide">
+      <div class="slide-content">
+        <div class="date-badge" id="slideDate">28 ОКТЯБРЯ</div>
+        <div class="cat-frame">
+          <div class="cat-visual" id="catVisual"></div>
+        </div>
+        <div class="side-sticker st-1" id="st1">💖</div>
+        <div class="side-sticker st-2" id="st2">🐾</div>
+        <div class="side-sticker st-3" id="st3">✨</div>
+        <div class="side-sticker st-4" id="st4">💕</div>
+
+        <div class="slide-caption" id="slideCaption"></div>
+        <div class="slide-tap">нажми, чтобы листать дальше &gt;</div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 3 -->
+    <div class="screen" id="screenHeart">
+      <canvas id="heartCanvas"></canvas>
+      <div class="heart-hint">сердце собирается… подожди немного</div>
+    </div>
+
+    <div class="flash" id="flash"></div>
+  </div>
+</div>
+
+<div class="forever-overlay" id="foreverOverlay">
+  <div class="forever-question" id="foreverQuestion">на веки?</div>
+  <div class="forever-buttons" id="foreverButtons">
+    <button class="forever-btn btn-yes" id="btnYes">Да ❤️</button>
+    <button class="forever-btn btn-no" id="btnNo">Нет</button>
+  </div>
+  <div class="forever-final-msg" id="foreverFinalMsg">На веки ❤️</div>
+</div>
+
+<script>
+/* =========================================================
+   0. ВСТРОЕННЫЕ SVG-КОТИКИ
+   ========================================================= */
+function svgCatPairTogether() {
+  return `
+  <svg viewBox="0 0 400 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg1" cx="50%" cy="40%" r="65%">
+        <stop offset="0%" stop-color="#3d1e2a"/>
+        <stop offset="100%" stop-color="#12090d"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#bg1)"/>
+    <circle cx="200" cy="180" r="110" fill="rgba(255,90,120,0.12)"/>
+    <path d="M200 120 C200 100, 175 95, 175 118 C175 138, 200 152, 200 162 C200 152, 225 138, 225 118 C225 95, 200 100, 200 120 Z" fill="#ff3b56"/>
+    <ellipse cx="135" cy="245" rx="58" ry="65" fill="#f7d7c4"/>
+    <polygon points="88,205 102,155 130,190" fill="#f7d7c4"/>
+    <polygon points="95,198 104,168 122,190" fill="#ff9eb0"/>
+    <polygon points="182,205 168,155 140,190" fill="#f7d7c4"/>
+    <polygon points="175,198 166,168 148,190" fill="#ff9eb0"/>
+    <ellipse cx="115" cy="235" rx="6" ry="7" fill="#2b1b22"/>
+    <ellipse cx="155" cy="235" rx="6" ry="7" fill="#2b1b22"/>
+    <circle cx="117" cy="233" r="2" fill="#fff"/>
+    <circle cx="157" cy="233" r="2" fill="#fff"/>
+    <polygon points="135,248 129,254 141,254" fill="#ff7b93"/>
+    <ellipse cx="104" cy="248" rx="8" ry="4" fill="rgba(255,110,140,0.5)"/>
+    <ellipse cx="166" cy="248" rx="8" ry="4" fill="rgba(255,110,140,0.5)"/>
+    <ellipse cx="265" cy="245" rx="58" ry="65" fill="#d9c2b8"/>
+    <polygon points="218,205 232,155 260,190" fill="#d9c2b8"/>
+    <polygon points="225,198 234,168 252,190" fill="#ff9eb0"/>
+    <polygon points="312,205 298,155 270,190" fill="#d9c2b8"/>
+    <polygon points="305,198 296,168 278,190" fill="#ff9eb0"/>
+    <ellipse cx="245" cy="235" rx="6" ry="7" fill="#2b1b22"/>
+    <ellipse cx="285" cy="235" rx="6" ry="7" fill="#2b1b22"/>
+    <circle cx="247" cy="233" r="2" fill="#fff"/>
+    <circle cx="287" cy="233" r="2" fill="#fff"/>
+    <polygon points="265,248 259,254 271,254" fill="#ff7b93"/>
+    <ellipse cx="234" cy="248" rx="8" ry="4" fill="rgba(255,110,140,0.5)"/>
+    <ellipse cx="296" cy="248" rx="8" ry="4" fill="rgba(255,110,140,0.5)"/>
+    <ellipse cx="200" cy="305" rx="22" ry="12" fill="#f7d7c4"/>
+    <ellipse cx="200" cy="315" rx="20" ry="10" fill="#d9c2b8"/>
+  </svg>`;
+}
+
+function svgCatHug() {
+  return `
+  <svg viewBox="0 0 400 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg2" cx="50%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="#3c1b24"/>
+        <stop offset="100%" stop-color="#10070a"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#bg2)"/>
+    <circle cx="200" cy="210" r="120" fill="rgba(255,120,140,0.12)"/>
+    <ellipse cx="155" cy="235" rx="60" ry="68" fill="#f9dcc9"/>
+    <polygon points="106,195 120,145 148,180" fill="#f9dcc9"/>
+    <polygon points="113,188 122,158 140,180" fill="#ff9eb0"/>
+    <polygon points="204,195 190,145 162,180" fill="#f9dcc9"/>
+    <polygon points="197,188 188,158 170,180" fill="#ff9eb0"/>
+    <ellipse cx="132" cy="225" rx="7" ry="5" fill="#2b1b22" transform="rotate(20 132 225)"/>
+    <ellipse cx="168" cy="228" rx="7" ry="5" fill="#2b1b22" transform="rotate(10 168 228)"/>
+    <polygon points="150,238 144,244 156,244" fill="#ff7b93"/>
+    <ellipse cx="245" cy="235" rx="60" ry="68" fill="#e5cfc5"/>
+    <polygon points="196,195 210,145 238,180" fill="#e5cfc5"/>
+    <polygon points="203,188 212,158 230,180" fill="#ff9eb0"/>
+    <polygon points="294,195 280,145 252,180" fill="#e5cfc5"/>
+    <polygon points="287,188 278,158 260,180" fill="#ff9eb0"/>
+    <ellipse cx="232" cy="228" rx="7" ry="5" fill="#2b1b22" transform="rotate(-10 232 228)"/>
+    <ellipse cx="268" cy="225" rx="7" ry="5" fill="#2b1b22" transform="rotate(-20 268 225)"/>
+    <polygon points="250,238 244,244 256,244" fill="#ff7b93"/>
+    <path d="M120 260 Q200 320 280 260" stroke="#f9dcc9" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <path d="M290 275 Q200 335 110 275" stroke="#e5cfc5" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <text x="200" y="105" font-size="36" text-anchor="middle">💞</text>
+  </svg>`;
+}
+
+function svgCatGreenEyes() {
+  return `
+  <svg viewBox="0 0 400 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg3" cx="50%" cy="42%" r="60%">
+        <stop offset="0%" stop-color="#183326"/>
+        <stop offset="65%" stop-color="#111614"/>
+        <stop offset="100%" stop-color="#070909"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#bg3)"/>
+    <circle cx="200" cy="210" r="115" fill="rgba(90,255,150,0.12)"/>
+    <ellipse cx="200" cy="235" rx="98" ry="90" fill="#2c272e"/>
+    <polygon points="118,185 135,110 178,160" fill="#2c272e"/>
+    <polygon points="130,175 140,132 166,162" fill="#ff9eb0"/>
+    <polygon points="282,185 265,110 222,160" fill="#2c272e"/>
+    <polygon points="270,175 260,132 234,162" fill="#ff9eb0"/>
+    <ellipse cx="158" cy="220" rx="24" ry="28" fill="#39e67c"/>
+    <ellipse cx="242" cy="220" rx="24" ry="28" fill="#39e67c"/>
+    <ellipse cx="158" cy="220" rx="10" ry="20" fill="#0d1f14"/>
+    <ellipse cx="242" cy="220" rx="10" ry="20" fill="#0d1f14"/>
+    <circle cx="166" cy="210" r="6" fill="#fff"/>
+    <circle cx="250" cy="210" r="6" fill="#fff"/>
+    <circle cx="152" cy="230" r="3" fill="#d6ffe6"/>
+    <circle cx="236" cy="230" r="3" fill="#d6ffe6"/>
+    <polygon points="200,245 192,254 208,254" fill="#ff7b93"/>
+    <path d="M200 254 Q190 266 180 258" stroke="#f8d7e0" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M200 254 Q210 266 220 258" stroke="#f8d7e0" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <line x1="90" y1="240" x2="145" y2="248" stroke="#aaa" stroke-width="2"/>
+    <line x1="88" y1="258" x2="145" y2="260" stroke="#aaa" stroke-width="2"/>
+    <line x1="310" y1="240" x2="255" y2="248" stroke="#aaa" stroke-width="2"/>
+    <line x1="312" y1="258" x2="255" y2="260" stroke="#aaa" stroke-width="2"/>
+  </svg>`;
+}
+
+function svgCatKiss() {
+  return `
+  <svg viewBox="0 0 400 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg4" cx="50%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="#3f1c29"/>
+        <stop offset="100%" stop-color="#11070b"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#bg4)"/>
+    <circle cx="200" cy="200" r="115" fill="rgba(255,90,120,0.14)"/>
+    <ellipse cx="148" cy="235" rx="62" ry="68" fill="#f8d5c2" transform="rotate(10 148 235)"/>
+    <polygon points="96,198 110,148 138,182" fill="#f8d5c2"/>
+    <polygon points="103,190 112,160 130,182" fill="#ff9eb0"/>
+    <polygon points="196,198 182,148 154,182" fill="#f8d5c2"/>
+    <polygon points="189,190 180,160 162,182" fill="#ff9eb0"/>
+    <path d="M118 225 Q130 215 142 225" stroke="#2b1b22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M155 225 Q167 215 179 225" stroke="#2b1b22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <polygon points="152,240 146,246 158,246" fill="#ff7b93"/>
+    <ellipse cx="252" cy="235" rx="62" ry="68" fill="#e3cbc0" transform="rotate(-10 252 235)"/>
+    <polygon points="204,198 218,148 246,182" fill="#e3cbc0"/>
+    <polygon points="211,190 220,160 238,182" fill="#ff9eb0"/>
+    <polygon points="304,198 290,148 262,182" fill="#e3cbc0"/>
+    <polygon points="297,190 288,160 270,182" fill="#ff9eb0"/>
+    <path d="M221 225 Q233 215 245 225" stroke="#2b1b22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M258 225 Q270 215 282 225" stroke="#2b1b22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <polygon points="248,240 242,246 254,246" fill="#ff7b93"/>
+    <text x="200" y="130" font-size="42" text-anchor="middle">💋</text>
+  </svg>`;
+}
+
+function svgCatHappyAvatar() {
+  return `
+  <svg viewBox="0 0 400 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg5" cx="50%" cy="42%" r="65%">
+        <stop offset="0%" stop-color="#40202b"/>
+        <stop offset="100%" stop-color="#12080c"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#bg5)"/>
+    <circle cx="200" cy="220" r="130" fill="rgba(255,120,150,0.15)"/>
+    <ellipse cx="200" cy="235" rx="88" ry="84" fill="#fce0cf"/>
+    <polygon points="128,190 145,120 182,165" fill="#fce0cf"/>
+    <polygon points="138,180 148,138 172,166" fill="#ff9eb0"/>
+    <polygon points="272,190 255,120 218,165" fill="#fce0cf"/>
+    <polygon points="262,180 252,138 228,166" fill="#ff9eb0"/>
+    <path d="M150 225 Q166 205 182 225" stroke="#2b1b22" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M218 225 Q234 205 250 225" stroke="#2b1b22" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <polygon points="200,242 192,250 208,250" fill="#ff7b93"/>
+    <path d="M185 258 Q200 272 215 258" stroke="#2b1b22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="142" cy="245" rx="12" ry="6" fill="rgba(255,100,130,0.55)"/>
+    <ellipse cx="258" cy="245" rx="12" ry="6" fill="rgba(255,100,130,0.55)"/>
+    <circle cx="120" cy="330" r="24" fill="#ff425e"/>
+    <text x="120" y="337" font-size="22" text-anchor="middle">💑</text>
+    <circle cx="280" cy="330" r="24" fill="#ff425e"/>
+    <text x="280" y="337" font-size="22" text-anchor="middle">💖</text>
+  </svg>`;
+}
+
+function svgCatGlowHug() {
+  return `
+  <svg viewBox="0 0 400 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg6" cx="50%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="#46202b"/>
+        <stop offset="100%" stop-color="#12080c"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#bg6)"/>
+    <circle cx="200" cy="220" r="140" fill="rgba(255,190,110,0.16)"/>
+    <ellipse cx="150" cy="235" rx="62" ry="68" fill="#fce1d0"/>
+    <polygon points="98,196 112,145 140,180" fill="#fce1d0"/>
+    <polygon points="105,188 114,158 132,180" fill="#ff9eb0"/>
+    <polygon points="200,196 186,145 158,180" fill="#fce1d0"/>
+    <polygon points="193,188 184,158 166,180" fill="#ff9eb0"/>
+    <path d="M120 225 Q132 210 144 225" stroke="#2b1b22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M154 225 Q166 210 178 225" stroke="#2b1b22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <polygon points="150,240 144,246 156,246" fill="#ff7b93"/>
+    <ellipse cx="250" cy="235" rx="62" ry="68" fill="#e6d0c6"/>
+    <polygon points="198,196 212,145 240,180" fill="#e6d0c6"/>
+    <polygon points="205,188 214,158 232,180" fill="#ff9eb0"/>
+    <polygon points="300,196 286,145 258,180" fill="#e6d0c6"/>
+    <polygon points="293,188 284,158 266,180" fill="#ff9eb0"/>
+    <path d="M220 225 Q232 210 244 225" stroke="#2b1b22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M254 225 Q266 210 278 225" stroke="#2b1b22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <polygon points="250,240 244,246 256,246" fill="#ff7b93"/>
+    <path d="M118 265 Q200 330 282 265" stroke="#fce1d0" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <path d="M288 280 Q200 345 112 280" stroke="#e6d0c6" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <text x="90" y="140" font-size="28">✨</text>
+    <text x="295" y="140" font-size="28">🌟</text>
+    <text x="200" y="105" font-size="34" text-anchor="middle">🥰</text>
+  </svg>`;
+}
+
+function svgCatFirstDate() {
+  return `
+  <svg viewBox="0 0 400 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg7" cx="50%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="#47212c"/>
+        <stop offset="100%" stop-color="#13080c"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#bg7)"/>
+    <circle cx="200" cy="210" r="145" fill="rgba(255,150,130,0.15)"/>
+    <rect x="110" y="320" width="180" height="14" rx="7" fill="#7a3b42"/>
+    <rect x="190" y="285" width="20" height="38" rx="4" fill="#f5e6df"/>
+    <ellipse cx="200" cy="276" rx="6" ry="11" fill="#ffbe55"/>
+    <circle cx="200" cy="274" r="14" fill="rgba(255,190,85,0.28)"/>
+    <ellipse cx="135" cy="225" rx="55" ry="62" fill="#f9dcc9"/>
+    <polygon points="88,188 102,138 128,172" fill="#f9dcc9"/>
+    <polygon points="95,180 104,152 120,172" fill="#ff9eb0"/>
+    <polygon points="182,188 168,138 142,172" fill="#f9dcc9"/>
+    <polygon points="175,180 166,152 150,172" fill="#ff9eb0"/>
+    <ellipse cx="116" cy="215" rx="6" ry="7" fill="#2b1b22"/>
+    <ellipse cx="154" cy="215" rx="6" ry="7" fill="#2b1b22"/>
+    <circle cx="118" cy="213" r="2" fill="#fff"/>
+    <circle cx="156" cy="213" r="2" fill="#fff"/>
+    <polygon points="135,230 129,236 141,236" fill="#ff7b93"/>
+    <ellipse cx="105" cy="230" rx="8" ry="4" fill="rgba(255,105,135,0.55)"/>
+    <ellipse cx="165" cy="230" rx="8" ry="4" fill="rgba(255,105,135,0.55)"/>
+    <ellipse cx="265" cy="225" rx="55" ry="62" fill="#e5cfc5"/>
+    <polygon points="218,188 232,138 258,172" fill="#e5cfc5"/>
+    <polygon points="225,180 234,152 250,172" fill="#ff9eb0"/>
+    <polygon points="312,188 298,138 272,172" fill="#e5cfc5"/>
+    <polygon points="305,180 296,152 280,172" fill="#ff9eb0"/>
+    <ellipse cx="246" cy="215" rx="6" ry="7" fill="#2b1b22"/>
+    <ellipse cx="284" cy="215" rx="6" ry="7" fill="#2b1b22"/>
+    <circle cx="248" cy="213" r="2" fill="#fff"/>
+    <circle cx="286" cy="213" r="2" fill="#fff"/>
+    <polygon points="265,230 259,236 271,236" fill="#ff7b93"/>
+    <ellipse cx="235" cy="230" rx="8" ry="4" fill="rgba(255,105,135,0.55)"/>
+    <ellipse cx="295" cy="230" rx="8" ry="4" fill="rgba(255,105,135,0.55)"/>
+    <text x="200" y="105" font-size="34" text-anchor="middle">🕯️💞</text>
+  </svg>`;
+}
+
+function svgCatAfterDateTrouble() {
+  return `
+  <svg viewBox="0 0 400 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg8" cx="50%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="#4a1b2e"/>
+        <stop offset="100%" stop-color="#14070c"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#bg8)"/>
+    <circle cx="200" cy="220" r="140" fill="rgba(255,85,115,0.17)"/>
+    <ellipse cx="140" cy="235" rx="62" ry="68" fill="#f8d5c2"/>
+    <polygon points="88,195 102,145 130,180" fill="#f8d5c2"/>
+    <polygon points="95,188 104,158 122,180" fill="#ff9eb0"/>
+    <polygon points="192,195 178,145 150,180" fill="#f8d5c2"/>
+    <polygon points="185,188 176,158 158,180" fill="#ff9eb0"/>
+    <path d="M110 222 Q122 212 134 222" stroke="#2b1b22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M146 222 Q158 212 170 222" stroke="#2b1b22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M130 242 Q140 252 150 242" stroke="#2b1b22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="105" cy="240" rx="11" ry="6" fill="rgba(255,70,105,0.65)"/>
+    <ellipse cx="175" cy="240" rx="11" ry="6" fill="rgba(255,70,105,0.65)"/>
+    <ellipse cx="260" cy="235" rx="62" ry="68" fill="#e6d0c6"/>
+    <polygon points="208,195 222,145 250,180" fill="#e6d0c6"/>
+    <polygon points="215,188 224,158 242,180" fill="#ff9eb0"/>
+    <polygon points="312,195 298,145 270,180" fill="#e6d0c6"/>
+    <polygon points="305,188 296,158 278,180" fill="#ff9eb0"/>
+    <circle cx="242" cy="224" r="7" fill="#2b1b22"/>
+    <circle cx="278" cy="224" r="7" fill="#2b1b22"/>
+    <circle cx="244" cy="222" r="2.5" fill="#fff"/>
+    <circle cx="280" cy="222" r="2.5" fill="#fff"/>
+    <ellipse cx="260" cy="245" rx="6" ry="8" fill="#ff7b93"/>
+    <ellipse cx="225" cy="242" rx="12" ry="7" fill="rgba(255,60,100,0.75)"/>
+    <ellipse cx="295" cy="242" rx="12" ry="7" fill="rgba(255,60,100,0.75)"/>
+    <text x="325" y="150" font-size="28">💋</text>
+    <text x="70" y="150" font-size="26">🙈</text>
+    <text x="200" y="100" font-size="36" text-anchor="middle">😳🔥</text>
+  </svg>`;
+}
+
+function svgCatThankYouTolerate() {
+  return `
+  <svg viewBox="0 0 400 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg9" cx="50%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="#44202d"/>
+        <stop offset="100%" stop-color="#12080c"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="440" fill="url(#bg9)"/>
+    <circle cx="200" cy="215" r="140" fill="rgba(255,150,170,0.16)"/>
+    <ellipse cx="155" cy="235" rx="62" ry="68" fill="#fce0cf"/>
+    <polygon points="103,196 117,145 145,180" fill="#fce0cf"/>
+    <polygon points="110,188 119,158 137,180" fill="#ff9eb0"/>
+    <polygon points="207,196 193,145 165,180" fill="#fce0cf"/>
+    <polygon points="200,188 191,158 173,180" fill="#ff9eb0"/>
+    <path d="M126 222 Q138 210 150 222" stroke="#2b1b22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="176" cy="222" r="6" fill="#2b1b22"/>
+    <circle cx="178" cy="220" r="2" fill="#fff"/>
+    <polygon points="155,240 149,246 161,246" fill="#ff7b93"/>
+    <path d="M147 252 Q155 262 163 252" stroke="#2b1b22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="120" cy="242" rx="10" ry="5" fill="rgba(255,105,135,0.55)"/>
+    <ellipse cx="255" cy="238" rx="62" ry="68" fill="#e5cfc5"/>
+    <polygon points="203,198 217,148 245,182" fill="#e5cfc5"/>
+    <polygon points="210,190 219,160 237,182" fill="#ff9eb0"/>
+    <polygon points="307,198 293,148 265,182" fill="#e5cfc5"/>
+    <polygon points="300,190 291,160 273,182" fill="#ff9eb0"/>
+    <path d="M228 228 Q240 214 252 228" stroke="#2b1b22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M262 228 Q274 214 286 228" stroke="#2b1b22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <polygon points="255,244 249,250 261,250" fill="#ff7b93"/>
+    <path d="M248 256 Q255 266 262 256" stroke="#2b1b22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="220" cy="245" rx="11" ry="6" fill="rgba(255,95,130,0.55)"/>
+    <ellipse cx="290" cy="245" rx="11" ry="6" fill="rgba(255,95,130,0.55)"/>
+    <path d="M125 265 Q200 335 285 265" stroke="#fce0cf" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <text x="110" y="150" font-size="28">🌹</text>
+    <text x="290" y="150" font-size="28">💖</text>
+    <text x="200" y="105" font-size="34" text-anchor="middle">🙏💞</text>
+  </svg>`;
+}
+
+/* =========================================================
+   1. ДАННЫЕ 9 СЛАЙДОВ В ХРОНОЛОГИИ
+   ========================================================= */
+const slides = [
+  {
+    date: "28 ОКТЯБРЯ",
+    showDate: true,
+    svg: svgCatPairTogether(),
+    caption: "Мы стали парой. <span class='slide-word'>Два самых милых котика нашли друг друга.</span>",
+    stickers: ["💑", "🐾", "✨", "💖"]
+  },
+  {
+    date: "1 НОЯБРЯ",
+    showDate: true,
+    svg: svgCatHug(),
+    caption: "Первые обнимашки. <span class='slide-word'>В твоих объятиях теплее всего на свете.</span>",
+    stickers: ["🤗", "💕", "🐾", "✨"]
+  },
+  {
+    date: "2 НОЯБРЯ",
+    showDate: true,
+    svg: svgCatFirstDate(),
+    caption: "Первое свидание. <span class='slide-word'>Волнение, тепло и начало нашей особенной истории.</span>",
+    stickers: ["🕯️", "💞", "✨", "🐾"]
+  },
+  {
+    date: "",
+    showDate: false,
+    svg: svgCatGreenEyes(),
+    caption: "У моего котика <span class='slide-word-green'>зелененькие глазки,</span>",
+    stickers: ["👀", "💚", "✨", "🐱"]
+  },
+  {
+    date: "26 НОЯБРЯ",
+    showDate: true,
+    svg: svgCatAfterDateTrouble(),
+    caption: "Свидание, после которого была жопка). <span class='slide-word'>Зато самое весёлое и незабываемое.</span>",
+    stickers: ["😳", "🔥", "🙈", "💋"]
+  },
+  {
+    date: "9 ДЕКАБРЯ",
+    showDate: true,
+    svg: svgCatKiss(),
+    caption: "Первый поцелуй. <span class='slide-word'>Самый нежный и запоминающийся момент.</span>",
+    stickers: ["💋", "💞", "✨", "🐾"]
+  },
+  {
+    date: "10 ДЕКАБРЯ",
+    showDate: true,
+    svg: svgCatHappyAvatar(),
+    caption: "Поставили парные авы. <span class='slide-word'>Самый счастливый котик на планете.</span>",
+    stickers: ["🥰", "💞", "📱", "💖"]
+  },
+  {
+    date: "28 ДЕКАБРЯ",
+    showDate: true,
+    svg: svgCatGlowHug(),
+    caption: "Обнимашки от души. <span class='slide-word'>Котики сияют от радости и нежности!</span>",
+    stickers: ["🌟", "🤗", "💖", "🐾"]
+  },
+  {
+    date: "",
+    showDate: false,
+    svg: svgCatThankYouTolerate(),
+    caption: "Спасибо, что терпела все мои причуды) <span class='slide-word'>Ты — моё самое большое счастье.</span>",
+    stickers: ["🌹", "💞", "🙏", "💖"]
+  }
+];
+
+/* =========================================================
+   2. ЭФФЕКТ ПЕЧАТАНИЯ НА ИНТРО
+   ========================================================= */
+const line1El = document.getElementById('typeLine1');
+const line2El = document.getElementById('typeLine2');
+const line3El = document.getElementById('typeLine3');
+const introActions = document.getElementById('introActions');
+
+const text1 = "[system] Initializing heart.PROTOCOL_v2.0...";
+const text2Html = "[status] <span class='term-ready'>READY</span>";
+const text3 = "> Секретное сообщение для тебя, открой его";
+
+function typeText(el, str, speed, isHtml, cb) {
+  let i = 0;
+  el.innerHTML = "";
+
+  function step() {
+    if (i <= str.length) {
+      const partial = str.slice(0, i);
+      el.innerHTML = partial + '<span class="cursor-blink"></span>';
+      i++;
+      setTimeout(step, speed);
+    } else {
+      el.innerHTML = str;
+      if (cb) cb();
+    }
+  }
+  step();
+}
+
+function startIntroTyping() {
+  typeText(line1El, text1, 38, false, () => {
+    setTimeout(() => {
+      typeText(line2El, text2Html, 65, true, () => {
+        setTimeout(() => {
+          typeText(line3El, text3, 32, false, () => {
+            setTimeout(() => {
+              introActions.classList.add('visible');
+            }, 250);
+          });
+        }, 260);
+      });
+    }, 280);
+  });
+}
+
+/* =========================================================
+   3. АУДИО
+   ========================================================= */
+let audioCtx = null;
+let musicPlaying = true;
+let musicTimer = null;
+const soundBtn = document.getElementById('soundBtn');
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContextClass();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+}
+
+function unlockAudioOnce() {
+  initAudio();
+}
+document.addEventListener('pointerdown', unlockAudioOnce, { once: true, capture: true });
+document.addEventListener('touchstart', unlockAudioOnce, { once: true, capture: true, passive: true });
+document.addEventListener('click', unlockAudioOnce, { once: true, capture: true });
+
+function playTone(freq, duration = 1.2, volume = 0.08, type = 'sine') {
+  if (!audioCtx || !musicPlaying) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+
+  const now = audioCtx.currentTime;
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(volume, now + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + duration + 0.05);
+}
+
+function playChime(freq = 523.25) {
+  initAudio();
+  if (audioCtx && audioCtx.state === 'running') {
+    playTone(freq, 0.9, 0.07, 'sine');
+    playTone(freq * 1.5, 0.7, 0.035, 'triangle');
+  } else if (audioCtx) {
+    audioCtx.resume().then(() => {
+      playTone(freq, 0.9, 0.07, 'sine');
+      playTone(freq * 1.5, 0.7, 0.035, 'triangle');
+    }).catch(() => {});
+  }
+}
+
+const melodyChords = [
+  [261.63, 329.63, 392.00, 493.88],
+  [220.00, 261.63, 329.63, 392.00],
+  [174.61, 220.00, 261.63, 329.63],
+  [196.00, 246.94, 293.66, 392.00]
+];
+
+let chordIndex = 0;
+
+function playNextChord() {
+  if (!musicPlaying) return;
+  initAudio();
+  const chord = melodyChords[chordIndex % melodyChords.length];
+  chordIndex++;
+
+  chord.forEach((freq, i) => {
+    setTimeout(() => {
+      if (musicPlaying && audioCtx && audioCtx.state === 'running') {
+        playTone(freq, 2.6, 0.05, 'sine');
+        if (i === 0) playTone(freq / 2, 3.2, 0.032, 'triangle');
+      }
+    }, i * 380);
+  });
+}
+
+function startAmbientMusic() {
+  initAudio();
+  if (!musicPlaying) return;
+
+  const launch = () => {
+    if (musicTimer) clearInterval(musicTimer);
+    playNextChord();
+    musicTimer = setInterval(playNextChord, 3600);
+  };
+
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().then(launch).catch(() => launch());
+  } else {
+    launch();
+  }
+}
+
+soundBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  initAudio();
+  musicPlaying = !musicPlaying;
+  soundBtn.textContent = musicPlaying ? '🔊' : '🔇';
+
+  if (musicPlaying) {
+    startAmbientMusic();
+  } else if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+});
+
+/* =========================================================
+   4. ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+   ========================================================= */
+const card = document.getElementById('card');
+const screenIntro = document.getElementById('screenIntro');
+const screenGame = document.getElementById('screenGame');
+const screenSlide = document.getElementById('screenSlide');
+const screenHeart = document.getElementById('screenHeart');
+const progressFill = document.getElementById('progressFill');
+const flash = document.getElementById('flash');
+const topTitle = document.getElementById('topTitle');
+const foreverOverlay = document.getElementById('foreverOverlay');
+
+let state = 'intro';
+let slideIndex = 0;
+
+function spawnTapHeart(x, y) {
+  const el = document.createElement('div');
+  el.className = 'tap-heart';
+  const icons = ['❤️', '💖', '💕', '✨', '🐾'];
+  el.textContent = icons[Math.floor(Math.random() * icons.length)];
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 780);
+}
+
+function fireFlash() {
+  flash.classList.add('fire');
+  setTimeout(() => flash.classList.remove('fire'), 160);
+}
+
+function showSlide(index) {
+  const s = slides[index];
+  const dateEl = document.getElementById('slideDate');
+  if (s.showDate) {
+    dateEl.textContent = s.date;
+    dateEl.classList.remove('hidden');
+  } else {
+    dateEl.classList.add('hidden');
+  }
+
+  document.getElementById('catVisual').innerHTML = s.svg;
+  document.getElementById('slideCaption').innerHTML = s.caption;
+
+  const st = s.stickers || ["💖", "🐾", "✨", "💕"];
+  document.getElementById('st1').textContent = st[0];
+  document.getElementById('st2').textContent = st[1];
+  document.getElementById('st3').textContent = st[2];
+  document.getElementById('st4').textContent = st[3];
+
+  const pct = ((index + 3) / (slides.length + 3)) * 100;
+  progressFill.style.width = Math.min(pct, 94) + '%';
+}
+
+function openSlides() {
+  state = 'slide';
+  slideIndex = 0;
+  screenGame.classList.remove('active');
+  screenSlide.classList.add('active');
+  topTitle.textContent = "Наши моменты";
+  showSlide(0);
+  fireFlash();
+  playChime(523.25);
+}
+
+function nextStep() {
+  if (state === 'slide') {
+    slideIndex++;
+    if (slideIndex < slides.length) {
+      fireFlash();
+      showSlide(slideIndex);
+      playChime(523.25 + (slideIndex % 6) * 45);
+    } else {
+      startHeart();
+    }
+  } else if (state === 'heart') {
+    pulseBoost();
+  }
+}
+
+card.addEventListener('click', (e) => {
+  if (e.target.closest('#soundBtn')) return;
+  if (e.target.closest('#openCardBtn')) return;
+  if (state === 'game') return;
+
+  spawnTapHeart(e.clientX, e.clientY);
+  if (navigator.vibrate) navigator.vibrate(12);
+
+  if (state === 'intro') {
+    initAudio();
+    startAmbientMusic();
+    startGame();
+  } else {
+    nextStep();
+  }
+});
+
+/* =========================================================
+   5. МИНИ-ИГРА: "Я ЛЮБЛЮ ТЕБЯ" — УСКОРЕННАЯ ВЕРСИЯ
+   ========================================================= */
+const gameCanvas = document.getElementById('gameCanvas');
+const gctx = gameCanvas.getContext('2d');
+const phraseSlotsEl = document.getElementById('phraseSlots');
+const gameHintEl = document.getElementById('gameHint');
+const gameOpenOverlay = document.getElementById('gameOpenOverlay');
+const openCardBtn = document.getElementById('openCardBtn');
+
+const TARGET_WORDS = ["Я", "ЛЮБЛЮ", "ТЕБЯ"];
+const TARGET_PHRASE = TARGET_WORDS.join("");
+const TARGET_LETTERS = TARGET_PHRASE.split("");
+const EMOJI_ITEMS = ["💖", "🐾", "✨", "🐱", "💌", "🌸", "🥺", "💞", "🌟", "💘", "🐾", "💕"];
+const DISTRACT_LETTERS = "АБВГДЕЖЗИКМНОПРСТУФХЦЧШЩЪЫЬЭЮ".split("");
+
+let gameSlots = [];
+let gameLetterIndex = 0;
+let gameItems = [];
+let gameParticles = [];
+let gameCatcherX = 200;
+let gameTargetX = 200;
+let gameCatcherShake = 0;
+let gameRunning = false;
+let gameAnimId = null;
+let lastSpawnAt = 0;
+let lastGameTime = 0;
+let gameCompleted = false;
+
+function buildPhraseDOM() {
+  phraseSlotsEl.innerHTML = '';
+  gameSlots = [];
+  TARGET_WORDS.forEach((word) => {
+    const group = document.createElement('div');
+    group.className = 'word-group';
+    for (let i = 0; i < word.length; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'letter-slot';
+      slot.textContent = word[i];
+      group.appendChild(slot);
+      gameSlots.push(slot);
+    }
+    phraseSlotsEl.appendChild(group);
+  });
+}
+
+function resizeGameCanvas() {
+  const rect = gameCanvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  gameCanvas.width = rect.width * dpr;
+  gameCanvas.height = rect.height * dpr;
+  gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!gameRunning && rect.width) {
+    gameCatcherX = rect.width / 2;
+    gameTargetX = rect.width / 2;
+  }
+}
+
+function startGame() {
+  state = 'game';
+  gameCompleted = false;
+  screenIntro.classList.remove('active');
+  screenGame.classList.add('active');
+  topTitle.textContent = "Секретное задание";
+  progressFill.style.width = '9%';
+
+  gameOpenOverlay.classList.remove('show');
+  gameHintEl.textContent = "Води сердечком и лови нужные буквы 🐾";
+
+  buildPhraseDOM();
+  gameLetterIndex = 0;
+  gameItems = [];
+  gameParticles = [];
+  gameCatcherShake = 0;
+  gameRunning = true;
+  lastSpawnAt = 0;
+  lastGameTime = 0;
+
+  resizeGameCanvas();
+  gameCatcherX = gameCanvas.clientWidth / 2;
+  gameTargetX = gameCatcherX;
+
+  if (gameAnimId) cancelAnimationFrame(gameAnimId);
+  gameAnimId = requestAnimationFrame(animateGame);
+
+  fireFlash();
+  playChime(440);
+}
+
+function spawnGameItem(forceTarget = false, w, h) {
+  const pad = 40;
+  const baseX = pad + Math.random() * (w - pad * 2);
+  const isTarget = forceTarget || Math.random() < 0.45;
+
+  const makeFeather = (char, kind, size, minVy, maxVy) => ({
+    baseX,
+    x: baseX,
+    y: -30,
+    vy: minVy + Math.random() * (maxVy - minVy),
+    swayAmp: 10 + Math.random() * 16,
+    swaySpeed: 1.4 + Math.random() * 1.1,
+    swayPhase: Math.random() * Math.PI * 2,
+    char,
+    kind,
+    size,
+    rot: (Math.random() - 0.5) * 0.25,
+    vr: (Math.random() - 0.5) * 0.45
+  });
+
+  // УВЕЛИЧЕННАЯ СКОРОСТЬ (в ~2.5-3 раза)
+  if (isTarget && gameLetterIndex < TARGET_LETTERS.length) {
+    gameItems.push(makeFeather(TARGET_LETTERS[gameLetterIndex], 'target', 30, 85, 115));
+    return;
+  }
+
+  const r = Math.random();
+  if (r < 0.55) {
+    gameItems.push(makeFeather(
+      EMOJI_ITEMS[Math.floor(Math.random() * EMOJI_ITEMS.length)],
+      'emoji',
+      24 + Math.random() * 10,
+      78, 108
+    ));
+  } else {
+    gameItems.push(makeFeather(
+      DISTRACT_LETTERS[Math.floor(Math.random() * DISTRACT_LETTERS.length)],
+      'wrong',
+      21 + Math.random() * 6,
+      90, 122
+    ));
+  }
+}
+
+function spawnBurst(x, y, color, count = 10) {
+  for (let i = 0; i < count; i++) {
+    gameParticles.push({
+      x,
+      y,
+      vx: (Math.random() - 0.5) * 4.2,
+      vy: -1 - Math.random() * 3.5,
+      life: 1,
+      size: 12 + Math.random() * 10,
+      char: Math.random() < 0.5 ? '💖' : (Math.random() < 0.5 ? '✨' : '♥'),
+      color
+    });
+  }
+}
+
+function drawCatcher(ctx, x, y, shake) {
+  ctx.save();
+  ctx.translate(x + shake, y);
+
+  ctx.shadowColor = 'rgba(255, 45, 85, 0.95)';
+  ctx.shadowBlur = 22;
+
+  ctx.fillStyle = '#ff3b5c';
+  ctx.beginPath();
+  ctx.moveTo(-24, -14);
+  ctx.lineTo(-30, -34);
+  ctx.lineTo(-10, -20);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(24, -14);
+  ctx.lineTo(30, -34);
+  ctx.lineTo(10, -20);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#ff2a4b';
+  ctx.beginPath();
+  ctx.moveTo(0, 22);
+  ctx.bezierCurveTo(-34, -2, -26, -26, 0, -8);
+  ctx.bezierCurveTo(26, -26, 34, -2, 0, 22);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.shadowBlur = 8;
+  ctx.fillStyle = 'rgba(255, 210, 220, 0.55)';
+  ctx.beginPath();
+  ctx.arc(-10, -8, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function animateGame(now) {
+  if (!gameRunning && !gameCompleted) return;
+
+  const w = gameCanvas.clientWidth;
+  const h = gameCanvas.clientHeight;
+
+  if (!lastGameTime) lastGameTime = now;
+  const dt = Math.min((now - lastGameTime) / 1000, 0.05);
+  lastGameTime = now;
+
+  gameCatcherX += (gameTargetX - gameCatcherX) * 0.22;
+  gameCatcherX = Math.max(34, Math.min(w - 34, gameCatcherX));
+  if (gameCatcherShake > 0.1) {
+    gameCatcherShake *= -0.7;
+  } else {
+    gameCatcherShake = 0;
+  }
+
+  if (!gameCompleted && gameItems.length < 6 && now - lastSpawnAt > 950) {
+    lastSpawnAt = now;
+    const targetOnScreen = gameItems.some(it => it.kind === 'target');
+    spawnGameItem(!targetOnScreen, w, h);
+  }
+
+  gctx.fillStyle = '#050505';
+  gctx.fillRect(0, 0, w, h);
+
+  const bgGrad = gctx.createRadialGradient(w / 2, h * 0.85, 20, w / 2, h * 0.85, w * 0.75);
+  bgGrad.addColorStop(0, 'rgba(255, 45, 80, 0.16)');
+  bgGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  gctx.fillStyle = bgGrad;
+  gctx.fillRect(0, 0, w, h);
+
+  const catcherY = h - 62;
+  const vanishLineY = h - 34;
+
+  for (let i = gameItems.length - 1; i >= 0; i--) {
+    const it = gameItems[i];
+
+    if (!gameCompleted) {
+      it.y += it.vy * dt;
+      it.swayPhase += it.swaySpeed * dt;
+      it.x = it.baseX + Math.sin(it.swayPhase) * it.swayAmp;
+      it.x = Math.max(24, Math.min(w - 24, it.x));
+      it.rot = Math.sin(it.swayPhase * 0.8) * 0.18;
+    }
+
+    if (it.y > vanishLineY) {
+      gameItems.splice(i, 1);
+      continue;
+    }
+
+    const dx = Math.abs(it.x - gameCatcherX);
+    const dy = Math.abs(it.y - catcherY);
+
+    if (!gameCompleted && dx < 40 && dy < 34) {
+      if (it.kind === 'target') {
+        if (gameLetterIndex < gameSlots.length) {
+          gameSlots[gameLetterIndex].classList.add('filled');
+          gameLetterIndex++;
+        }
+        spawnBurst(it.x, it.y, '#ff4d6d', 12);
+        playChime(560 + gameLetterIndex * 55);
+        if (navigator.vibrate) navigator.vibrate(18);
+
+        const stepPct = 9 + (gameLetterIndex / TARGET_LETTERS.length) * 8;
+        progressFill.style.width = stepPct.toFixed(1) + '%';
+
+        if (gameLetterIndex >= TARGET_LETTERS.length) {
+          gameCompleted = true;
+          gameHintEl.textContent = "Фраза собрана! Нажми «ОТКРЫТЬ» ❤️";
+          fireFlash();
+          spawnBurst(w / 2, h / 2, '#ff4d6d', 26);
+          playChime(1046.5);
+
+          setTimeout(() => {
+            gameOpenOverlay.classList.add('show');
+          }, 350);
+        }
+        gameItems.splice(i, 1);
+        continue;
+      } else if (it.kind === 'emoji') {
+        spawnBurst(it.x, it.y, '#ff9eb5', 8);
+        playChime(700 + Math.random() * 120);
+        gameItems.splice(i, 1);
+        continue;
+      } else {
+        gameCatcherShake = (Math.random() < 0.5 ? -1 : 1) * 8;
+        playTone(220, 0.16, 0.04, 'triangle');
+        gameItems.splice(i, 1);
+        continue;
+      }
+    }
+
+    gctx.save();
+    gctx.translate(it.x, it.y);
+    gctx.rotate(it.rot);
+    gctx.textAlign = 'center';
+    gctx.textBaseline = 'middle';
+
+    if (it.kind === 'target') {
+      gctx.shadowColor = 'rgba(255, 80, 110, 0.95)';
+      gctx.shadowBlur = 18;
+      gctx.fillStyle = '#fff';
+      gctx.font = `700 ${it.size}px Georgia, serif`;
+      gctx.fillText(it.char, 0, 0);
+
+      gctx.strokeStyle = 'rgba(255, 100, 130, 0.55)';
+      gctx.lineWidth = 1.5;
+      gctx.beginPath();
+      gctx.arc(0, 0, 20, 0, Math.PI * 2);
+      gctx.stroke();
+    } else if (it.kind === 'emoji') {
+      gctx.shadowColor = 'rgba(255, 130, 150, 0.8)';
+      gctx.shadowBlur = 10;
+      gctx.font = `${it.size}px Arial`;
+      gctx.fillText(it.char, 0, 0);
+    } else {
+      gctx.shadowColor = 'rgba(180, 40, 60, 0.5)';
+      gctx.shadowBlur = 6;
+      gctx.fillStyle = 'rgba(255, 110, 125, 0.65)';
+      gctx.font = `600 ${it.size}px Georgia, serif`;
+      gctx.fillText(it.char, 0, 0);
+    }
+    gctx.restore();
+  }
+
+  for (let i = gameParticles.length - 1; i >= 0; i--) {
+    const p = gameParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.08;
+    p.life -= 0.025;
+    if (p.life <= 0) {
+      gameParticles.splice(i, 1);
+      continue;
+    }
+    gctx.save();
+    gctx.globalAlpha = Math.max(0, p.life);
+    gctx.font = `${p.size}px Arial`;
+    gctx.textAlign = 'center';
+    gctx.shadowColor = 'rgba(255, 70, 100, 0.9)';
+    gctx.shadowBlur = 8;
+    gctx.fillText(p.char, p.x, p.y);
+    gctx.restore();
+  }
+
+  drawCatcher(gctx, gameCatcherX, catcherY, gameCatcherShake);
+
+  gameAnimId = requestAnimationFrame(animateGame);
+}
+
+openCardBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  initAudio();
+  playChime(659.25);
+  gameRunning = false;
+  if (gameAnimId) cancelAnimationFrame(gameAnimId);
+  openSlides();
+});
+
+function updateGamePointer(clientX) {
+  if (state !== 'game' || gameCompleted) return;
+  const rect = gameCanvas.getBoundingClientRect();
+  gameTargetX = clientX - rect.left;
+}
+
+gameCanvas.addEventListener('pointermove', (e) => {
+  updateGamePointer(e.clientX);
+});
+gameCanvas.addEventListener('pointerdown', (e) => {
+  updateGamePointer(e.clientX);
+  spawnTapHeart(e.clientX, e.clientY);
+});
+gameCanvas.addEventListener('touchmove', (e) => {
+  if (e.touches && e.touches[0]) {
+    updateGamePointer(e.touches[0].clientX);
+  }
+}, { passive: true });
+
+/* =========================================================
+   6. СЕРДЦЕ ИЗ СЛОВ (7.5 СЕК + ВОПРОС "НА ВЕКИ?")
+   ========================================================= */
+const canvas = document.getElementById('heartCanvas');
+const ctx = canvas.getContext('2d');
+
+const PHRASES = [
+  "Ich liebe dich", "Ti amo", "Te amo", "Je t'aime", "사랑해",
+  "愛してる", "Я тебя люблю", "Eu te amo", "Seni seviyorum",
+  "Aku cinta kamu", "Jag älskar dig", "Kocham cię", "我愛你",
+  "أنا أحبك", "Anh yêu em", "Ты самая лучшая", "Ты моя",
+  "Моё сердце", "Навсегда", "Мой котик", "Ты моё всё", "Люблю"
+];
+
+const CORE_WORDS = [
+  "ТЫ САМАЯ ЛУЧШАЯ",
+  "ЛЮБЛЮ ТЕБЯ",
+  "МОЁ СЕРДЦЕ",
+  "ТЫ МОЯ",
+  "НАВСЕГДА",
+  "МОЙ КОТИК",
+  "САМАЯ ЛЮБИМАЯ"
+];
+
+const HEART_REVEAL_SECONDS = 7.5;
+
+let heartPoints = [];
+let revealProgress = 0;
+let pulse = 1;
+let heartAnimId = null;
+let heartParticles = [];
+let heartStartTime = 0;
+let foreverTriggered = false;
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  buildHeartGrid(rect.width, rect.height);
+}
+
+function buildHeartGrid(w, h) {
+  heartPoints = [];
+  const cols = 27;
+  const rows = 31;
+  const spacingX = (w * 0.9) / cols;
+  const spacingY = (h * 0.82) / rows;
+  const startX = w * 0.05;
+  const startY = h * 0.08;
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const nx = ((c / (cols - 1)) * 2 - 1) * 1.42;
+      const ny = -(((r / (rows - 1)) * 2 - 1) * 1.32) + 0.16;
+
+      const a = nx * nx + ny * ny - 1;
+      if (a * a * a - nx * nx * ny * ny * ny <= 0.03) {
+        const x = startX + c * spacingX + (Math.random() * 5 - 2.5);
+        const y = startY + r * spacingY + (Math.random() * 4 - 2);
+
+        const distFromCore = Math.hypot(nx + 0.14, ny - 0.05);
+        const core = Math.max(0, 1 - distFromCore * 0.9);
+
+        const delay = ((cols - 1 - c) / cols) * 0.68 + (r / rows) * 0.2 + Math.random() * 0.08;
+
+        const phrase = core > 0.7 && Math.random() < 0.42
+          ? CORE_WORDS[Math.floor(Math.random() * CORE_WORDS.length)]
+          : PHRASES[Math.floor(Math.random() * PHRASES.length)];
+
+        heartPoints.push({
+          x,
+          y,
+          phrase,
+          core,
+          delay,
+          size: core > 0.7 ? 6.4 : (5.2 + Math.random() * 1.8)
+        });
+      }
+    }
+  }
+}
+
+function startHeart() {
+  state = 'heart';
+  screenSlide.classList.remove('active');
+  screenHeart.classList.add('active');
+  topTitle.textContent = "heart.PROTOCOL";
+  progressFill.style.width = '100%';
+
+  resizeCanvas();
+  revealProgress = 0;
+  heartParticles = [];
+  foreverTriggered = false;
+  heartStartTime = performance.now();
+  fireFlash();
+  playChime(659.25);
+
+  if (heartAnimId) cancelAnimationFrame(heartAnimId);
+  heartAnimId = requestAnimationFrame(animateHeart);
+}
+
+function pulseBoost() {
+  pulse = 1.15;
+  playChime(783.99);
+
+  for (let i = 0; i < 5; i++) {
+    heartParticles.push({
+      x: canvas.clientWidth / 2 + (Math.random() * 120 - 60),
+      y: canvas.clientHeight / 2 + (Math.random() * 120 - 60),
+      vx: (Math.random() - 0.5) * 1.5,
+      vy: -1 - Math.random() * 1.4,
+      life: 1,
+      char: Math.random() < 0.5 ? '❤' : '♥'
+    });
+  }
+}
+
+function animateHeart(now) {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+
+  const elapsedSec = (now - heartStartTime) / 1000;
+  revealProgress = Math.min(1, elapsedSec / HEART_REVEAL_SECONDS);
+
+  if (revealProgress >= 1 && !foreverTriggered) {
+    if (elapsedSec >= HEART_REVEAL_SECONDS + 1.2) {
+      foreverTriggered = true;
+      showForeverQuestion();
+    }
+  }
+
+  pulse += (1 - pulse) * 0.075;
+
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, w, h);
+
+  const cx = w / 2;
+  const cy = h / 2;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(pulse, pulse);
+  ctx.translate(-cx, -cy);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  for (const p of heartPoints) {
+    let alpha = Math.max(0, Math.min(1, (revealProgress - p.delay * 0.85) * 10));
+    if (alpha <= 0.02) continue;
+
+    if (p.core > 0.7) {
+      ctx.fillStyle = `rgba(255, 240, 244, ${alpha * 0.96})`;
+      ctx.shadowColor = 'rgba(255, 65, 90, 0.95)';
+      ctx.shadowBlur = 9;
+    } else {
+      const r = 215 + Math.floor(p.core * 40);
+      const g = 22 + Math.floor(p.core * 30);
+      const b = 40 + Math.floor(p.core * 30);
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      ctx.shadowColor = 'rgba(220, 0, 35, 0.65)';
+      ctx.shadowBlur = 4;
+    }
+
+    ctx.font = `700 ${p.size}px 'Segoe UI', Arial, sans-serif`;
+    ctx.fillText(p.phrase, p.x, p.y);
+  }
+
+  for (let i = heartParticles.length - 1; i >= 0; i--) {
+    const pt = heartParticles[i];
+    pt.x += pt.vx;
+    pt.y += pt.vy;
+    pt.life -= 0.018;
+    if (pt.life <= 0) {
+      heartParticles.splice(i, 1);
+      continue;
+    }
+    ctx.fillStyle = `rgba(255, 70, 95, ${pt.life})`;
+    ctx.shadowColor = 'rgba(255, 70, 95, 0.9)';
+    ctx.shadowBlur = 10;
+    ctx.font = '18px Arial';
+    ctx.fillText(pt.char, pt.x, pt.y);
+  }
+
+  ctx.restore();
+  heartAnimId = requestAnimationFrame(animateHeart);
+}
+
+/* =========================================================
+   7. ФИНАЛЬНЫЙ ВОПРОС: "на веки?"
+   ========================================================= */
+const btnYes = document.getElementById('btnYes');
+const btnNo = document.getElementById('btnNo');
+const foreverButtons = document.getElementById('foreverButtons');
+const foreverFinalMsg = document.getElementById('foreverFinalMsg');
+const foreverQuestion = document.getElementById('foreverQuestion');
+
+function showForeverQuestion() {
+  foreverOverlay.classList.add('show');
+  playChime(880);
+}
+
+btnNo.addEventListener('mouseenter', moveNoButton);
+btnNo.addEventListener('click', (e) => {
+  e.stopPropagation();
+  moveNoButton();
+});
+btnNo.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  moveNoButton();
+}, { passive: false });
+
+function moveNoButton() {
+  const dx = (Math.random() * 160 - 80);
+  const dy = (Math.random() * 100 - 50);
+  btnNo.style.transform = `translate(${dx}px, ${dy}px) scale(0.9)`;
+}
+
+btnYes.addEventListener('click', (e) => {
+  e.stopPropagation();
+  initAudio();
+  playChime(1046.5);
+  playChime(1318.5);
+
+  foreverButtons.style.display = 'none';
+  foreverQuestion.style.display = 'none';
+  foreverFinalMsg.style.display = 'block';
+
+  for (let i = 0; i < 28; i++) {
+    setTimeout(() => {
+      spawnTapHeart(
+        window.innerWidth * (0.15 + Math.random() * 0.7),
+        window.innerHeight * (0.2 + Math.random() * 0.6)
+      );
+    }, i * 65);
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (state === 'game') resizeGameCanvas();
+  if (state === 'heart') resizeCanvas();
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  startIntroTyping();
+  resizeGameCanvas();
+});
+</script>
+</body>
+</html>
